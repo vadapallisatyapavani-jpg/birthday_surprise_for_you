@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Best Friend 💗</title>
+<style>
+:root{--pink:#f8bfd4;--deep:#c52b67;--ink:#8d3155;--cream:#fff8f0}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Trebuchet MS',serif;color:var(--ink);background:#f8c5d8;min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12px 25px;background:var(--deep);color:white;box-shadow:0 5px 12px #a52c5a33;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.06)}button.secondary{background:#fff;color:var(--deep);border:1px solid #e99ab8}
+#app{min-height:100vh;display:grid;place-items:center;padding:18px;position:relative;overflow:hidden;background:radial-gradient(circle at 20% 15%,#fff7fa 0,#fce0e9 38%,#f4b4ce 100%)}
+#app:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:24px 24px}
+.screen{display:none;position:relative;z-index:1;width:min(720px,100%);min-height:min(820px,94vh);padding:28px 20px;align-items:center;justify-content:center;flex-direction:column;text-align:center;animation:appear .65s ease both}
+.screen.active{display:flex}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,7vw,3.2rem);font-style:italic;margin:8px 0 14px;color:#a52d5c;text-shadow:0 2px #fff8}
+h2{font-size:clamp(1.4rem,5vw,2rem);font-style:italic}p{line-height:1.7}.tiny{font-size:.9rem;color:#a64a70}
+.art{font-size:clamp(4rem,18vw,8rem);filter:drop-shadow(0 8px 6px #a13b5a22);margin:14px}
+.bears{font-size:clamp(4rem,16vw,7rem);line-height:1.1;filter:drop-shadow(0 5px 5px #9b426044)}
+.flag{font-size:2rem;letter-spacing:5px;margin:8px}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px}
+.balloons{display:grid;grid-template-columns:repeat(2,minmax(100px,150px));gap:24px;margin:24px}
+.balloon{font-size:5.3rem;background:none;padding:0;box-shadow:none;animation:float 2.5s ease-in-out infinite}
+.balloon:nth-child(2){animation-delay:.5s}.balloon:nth-child(3){animation-delay:1s}.balloon:nth-child(4){animation-delay:1.5s}
+.balloon.popped{visibility:hidden;pointer-events:none}@keyframes float{50%{transform:translateY(-13px)}}
+.progress{position:absolute;top:14px;right:14px;font-size:.85rem;color:#b94b78}
+.cake{font-size:8rem;position:relative}.flame{display:inline-block;animation:flicker .5s infinite alternate;transform-origin:bottom}@keyframes flicker{to{transform:scale(.8) rotate(5deg)}}
+.candle.off .flame{display:none}.candle.off:after{content:"";display:block;width:15px;height:7px;background:#aaa;border-radius:50%;margin:-8px auto 0;filter:blur(2px)}
+.rose{font-size:clamp(5rem,22vw,9rem);animation:float 3s infinite}
+.letter-wrap{width:min(560px,100%);min-height:460px;background:linear-gradient(#fffaf3,#fff4e9);border:2px solid #f0c7b3;box-shadow:0 12px 30px #9d426033;padding:24px 22px;position:relative}
+.letter-wrap:before,.letter-wrap:after{content:"";position:absolute;left:0;right:0;height:8px;background:#f4d2c3}
+.letter-wrap:before{top:0}.letter-wrap:after{bottom:0}
+.letter-text{font-style:italic;line-height:1.9;white-space:pre-line}
+.envelope{font-size:7rem;cursor:pointer;transition:.5s;filter:drop-shadow(0 8px 8px #9b426044)}
+.envelope:hover{transform:scale(1.06)}
+.gift{font-size:7rem;cursor:pointer;animation:float 2s infinite}
+.final-card{background:#fff9fc;border-radius:24px;padding:28px;box-shadow:0 12px 30px #9d426033;max-width:420px}
+.heart{position:absolute;color:#ed83aa;opacity:.5;animation:drift 8s linear infinite;pointer-events:none}@keyframes drift{from{transform:translateY(30px) rotate(0)}to{transform:translateY(-110vh) rotate(180deg)}}
+@media(max-width:480px){.screen{min-height:90vh;padding:38px 12px}.letter-wrap{padding:20px 15px}.balloons{gap:12px}}
+</style>
+</head>
+<body>
+<div id="app">
+<section class="screen active" id="s1">
+ <div class="progress">1 / 6</div><div class="flag">♡ ♡ ♡</div>
+ <h1>Happy Birthday,<br>Naniluu💝</h1>
+ <div class="bears">🐻 🎂 🐰</div><div class="flag">♡ ✦ ♡ ✦ ♡</div>
+ <p>Are you excited for what's next?</p>
+ <div class="actions"><button id="yes">Yes</button><button class="secondary" id="no">No</button></div>
+ <p class="tiny" id="reply">A little birthday magic is waiting for you…</p>
+</section>
+<section class="screen" id="s2">
+ <div class="progress">2 / 6</div><h1>Pop all 4 balloons</h1>
+ <p>Tap every balloon to reveal a little message!</p>
+ <div class="balloons">
+  <button class="balloon" aria-label="Pop balloon">🎈</button><button class="balloon" aria-label="Pop balloon">🎈</button>
+  <button class="balloon" aria-label="Pop balloon">🎈</button><button class="balloon" aria-label="Pop balloon">🎈</button>
+ </div>
+ <h2 id="balloonMsg">You are so special to me 💗</h2><p class="tiny" id="balloonCount">4 balloons left</p>
+ <button id="to3" disabled>Continue</button>
+</section>
+<section class="screen" id="s3">
+ <div class="progress">3 / 6</div><h1>Blow the candle</h1>
+ <div class="cake"><span class="candle" id="candle">🕯️</span><br>🍰</div>
+ <p id="candleText">Make a wish and tap the button below!</p>
+ <button id="blow">💨 Blow out the candle</button>
+ <p class="tiny">Imagine blowing into the microphone ✨</p>
+</section>
+<section class="screen" id="s4">
+ <div class="progress">4 / 6</div><h1>Your Rose Bouquet 🌹</h1>
+ <div class="rose">💐</div>
+ <p>A little bouquet for someone who makes life more beautiful.</p>
+ <div class="actions"><button id="to5">Open your message</button></div>
+</section>
+<section class="screen" id="s5">
+ <div class="progress">5 / 6</div><h1>A Message From My Heart ♥</h1>
+ <div class="envelope" id="openLetter" role="button" tabindex="0" aria-label="Open letter">💌</div>
+ <p id="tapHint">Tap the envelope to open</p>
+ <div class="letter-wrap" id="letter" hidden>
+  <div class="letter-text" id="letterContent"></div>
+ </div>
+ <button id="to6" hidden>One last thing…</button>
+</section>
+<section class="screen" id="s6">
+ <div class="progress">6 / 6</div><h1>One Last Thing…</h1><p>Tap to open your gift!</p>
+ <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open gift">🎁</div>
+ <div class="final-card" id="finalCard" hidden>
+  <div style="font-size:4rem">🐰 💝 🐻</div><h2>Lots of love for you ♥</h2>
+  <p>Nuvvu pattichukunna pattinchukokapoyina ninnu vadalakunda chivari varuku undedhi neene raa 
+    Gurthupettuko,Love you NANI 💝 and Miss you...
+     Once again, Happy Birthday, Best Friend!
+  </p>
+  <button id="restart">Replay the surprise ↻</button>
+ </div>
+</section>
+</div>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function go(n){screens.forEach((s,i)=>s.classList.toggle('active',i===n-1));window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('yes').onclick=()=>{document.getElementById('reply').textContent="Yay! Let the birthday magic begin! 💗";setTimeout(()=>go(2),650)};
+document.getElementById('no').onclick=()=>{document.getElementById('reply').textContent="That's okay! This surprise is still made with love. 💕"};
+let popped=0;
+document.querySelectorAll('.balloon').forEach((b)=>b.onclick=()=>{if(b.classList.contains('popped'))return;b.classList.add('popped');popped++;document.getElementById('balloonCount').textContent=(4-popped)+" balloons left";document.getElementById('balloonMsg').textContent=["You are so special 💗","You deserve all the happiness ✨","Keep shining, always 🌸","Your day should be as lovely as you! 💖"][popped-1];if(popped===4){document.getElementById('to3').disabled=false;document.getElementById('to3').textContent="Continue ✨"}});
+document.getElementById('to3').onclick=()=>go(3);
+document.getElementById('blow').onclick=()=>{document.getElementById('candle').classList.add('off');document.getElementById('candleText').textContent="Wish made! May it come true. ✨";document.getElementById('blow').textContent="Continue 💗";document.getElementById('blow').onclick=()=>go(4)};
+document.getElementById('to5').onclick=()=>go(5);
+const letterText=`Dear Naniluu💝,
+
+Happy Birthday to the sweetest soul! 🥳
+
+You are sweet, kind, super lovely, and I’m so grateful to have you in my life.
+
+You bring so much warmth and sweetness into my life. Every little moment with you is special.
+
+On your special day, I wish you all the happiness, love, and joy that you deserve. May this year bring you endless beautiful memories and unforgettable moments.
+
+Here's to celebrating you today and always! 🎉
+
+With love and best wishes,
+Your Special Someone 💗`;
+function openLetter(){document.getElementById('openLetter').hidden=true;document.getElementById('tapHint').hidden=true;document.getElementById('letter').hidden=false;document.getElementById('letterContent').textContent=letterText;document.getElementById('to6').hidden=false}
+document.getElementById('openLetter').onclick=openLetter;
+document.getElementById('openLetter').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}};
+document.getElementById('to6').onclick=()=>go(6);
+function openGift(){document.getElementById('gift').hidden=true;document.getElementById('finalCard').hidden=false}
+document.getElementById('gift').onclick=openGift;
+document.getElementById('gift').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}};
+document.getElementById('restart').onclick=()=>{popped=0;document.querySelectorAll('.balloon').forEach(b=>b.classList.remove('popped'));document.getElementById('balloonCount').textContent='4 balloons left';document.getElementById('balloonMsg').textContent='You are so special 💗';document.getElementById('to3').disabled=true;document.getElementById('to3').textContent='Continue';document.getElementById('candle').classList.remove('off');document.getElementById('candleText').textContent='Make a wish and tap the button below!';document.getElementById('blow').textContent='💨 Blow out the candle';document.getElementById('blow').onclick=()=>{document.getElementById('candle').classList.add('off');document.getElementById('candleText').textContent='Wish made! May it come true. ✨';document.getElementById('blow').textContent='Continue 💗';document.getElementById('blow').onclick=()=>go(4)};document.getElementById('gift').hidden=false;document.getElementById('finalCard').hidden=true;document.getElementById('openLetter').hidden=false;document.getElementById('tapHint').hidden=false;document.getElementById('letter').hidden=true;document.getElementById('to6').hidden=true;go(1)};
+for(let i=0;i<18;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*100+'%';h.style.bottom='-30px';h.style.animationDelay=Math.random()*8+'s';h.style.fontSize=(12+Math.random()*18)+'px';document.getElementById('app').appendChild(h)}
+</script>
+</body></html>
